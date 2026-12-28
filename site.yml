@@ -1,0 +1,18 @@
+---
+
+
+- hosts: web_server
+  become: true
+  tasks:
+
+  - name: install apache2 and tmux packages
+    apt:
+      name: tmux
+      name: apache2
+
+- hosts: fileservers
+  become: true
+  tasks:
+  - name: install ftp service
+    apt:
+      name: vsftpd
