@@ -9,7 +9,14 @@
     apt:
       name: tmux
       name: apache2
-
+  - name: copy html file for the website
+    tags: apache
+    copy:
+      src: default_site.html
+      dest: /var/www/html/index.html
+      owner: root
+      group: root
+      mode: 0644
 - hosts: fileservers
   become: true
   tasks:
