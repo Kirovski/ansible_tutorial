@@ -23,3 +23,11 @@
   - name: install ftp service
     apt:
       name: vsftpd
+  - name: transfer account name files
+    tags: files
+    copy:
+      src: users.txt
+      dest: /var/www/html/users.txt
+      owner: root
+      group: root
+      mode: 0644
