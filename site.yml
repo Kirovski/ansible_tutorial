@@ -1,6 +1,16 @@
 ---
 
 
+
+- hosts: all
+  become: true
+  tasks:
+  - name: create kureca user
+    tags: always
+    user:
+      name: kureca
+      groups: root
+
 - hosts: web_server
   become: true
   tasks:
